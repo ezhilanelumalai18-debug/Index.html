@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d8d;
+            --dark-bg: #0f0014;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .screen {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Styling Elements */
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        p { font-size: 1.1rem; color: #ccc; }
+
+        button {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 77, 141, 0.4);
+        }
+
+        /* Cuteness Meter */
+        .meter-container {
+            width: 80%;
+            max-width: 300px;
+            background: #333;
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 25px;
+            background: linear-gradient(90deg, #ff4d8d, #ff85a1);
+            text-align: center;
+            line-height: 25px;
+            font-weight: bold;
+            transition: width 0.1s linear;
+        }
+
+        /* Reveal Buttons */
+        .reason-btn {
+            width: 90%;
+            max-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 5px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 77, 141, 0.3);
+            cursor: pointer;
+        }
+
+        .warning { color: #ffeb3b; font-size: 0.9rem; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+    <section id="screen1" class="screen active">
+        <div style="font-size: 50px;">😊</div>
+        <h1>Hey Beautiful</h1>
+        <p>Do you even know how cute you are?</p>
+        <button onclick="startMeter()">Open My Heart</button>
+    </section>
+
+    <section id="screen2" class="screen">
+        <h2>Measuring your cuteness...</h2>
+        <div class="meter-container">
+            <div id="progress-bar">0%</div>
+        </div>
+        <div id="warning-msg" class="warning">⚠️ WARNING: TOO CUTE TO HANDLE!</div>
+    </section>
+
+    <section id="screen3" class="screen">
+        <div style="color: var(--primary-pink); font-size: 40px;">❤️</div>
+        <h2>Just for you</h2>
+        <div class="reason-btn" onclick="reveal(this, 'You look adorable')">Tap to reveal</div>
+        <div class="reason-btn" onclick="reveal(this, 'You have the sweetest vibe')">Tap to reveal</div>
+        <div class="reason-btn" onclick="reveal(this, 'You make everything special')">Tap to reveal</div>
+        <button onclick="nextScreen(4)">See more</button>
+    </section>
+
+    <section id="screen4" class="screen">
+        <div style="background: white; color: black; padding: 30px; border-radius: 15px; max-width: 80%;">
+            <p style="color: black; line-height: 1.6;">
+                "I just wanted to tell you something... you really are special in a way that's hard to explain. 
+                There's a sweetness in the way you smile, and something genuine about you that just feels good to be around."
+            </p>
+            <h3 style="color: var(--primary-pink);">You'll always be special to me</h3>
+        </div>
+    </section>
+
+    <script>
+        function nextScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + num).classList.add('active');
+        }
+
+        function startMeter() {
+            nextScreen(2);
+            let width = 0;
+            let bar = document.getElementById('progress-bar');
+            let warning = document.getElementById('warning-msg');
+            
+            let interval = setInterval(() => {
+                if (width >= 120) {
+                    clearInterval(interval);
+                    warning.style.display = 'block';
+                    setTimeout(() => nextScreen(3), 2000);
+                } else {
+                    width++;
+                    bar.style.width = (width > 100 ? 100 : width) + '%';
+                    bar.innerText = width + '%';
+                }
+            }, 30);
+        }
+
+        function reveal(btn, text) {
+            btn.innerText = text;
+            btn.style.background = "rgba(255, 77, 141, 0.2)";
+        }
+    </script>
+</body>
+</html>
